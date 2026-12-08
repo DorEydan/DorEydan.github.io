@@ -1,0 +1,91 @@
+---
+// The steps of how a project works, in order, joined by the same dashed seam line used for "Where it plugs in".
+interface Props {
+	steps: string[];
+}
+const { steps } = Astro.props;
+---
+
+<section class="flow" aria-labelledby="flow-title">
+	<h2 id="flow-title">How it works</h2>
+	<ol style={`--steps: ${steps.length}`}>
+		{steps.map((step) => <li>{step}</li>)}
+	</ol>
+</section>
+
+<style>
+	.flow {
+		margin-top: 3rem;
+	}
+
+	h2 {
+		font-size: var(--step-2);
+		font-weight: 750;
+		margin: 0 0 1.25rem;
+	}
+
+	/* Narrow screens: a vertical list, the seam running down between the steps. */
+	ol {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: step;
+		max-width: 40rem;
+	}
+
+	li {
+		position: relative;
+		counter-increment: step;
+		padding: 0.9rem 1rem 0.9rem 3rem;
+		background: var(--panel);
+		border-radius: 0.4rem;
+		font-size: 1rem;
+		line-height: 1.45;
+	}
+
+	li::before {
+		content: counter(step);
+		position: absolute;
+		top: 0.9rem;
+		left: 1.1rem;
+		font-weight: 750;
+		color: var(--brass);
+	}
+
+	li:not(:last-child)::after {
+		content: '';
+		position: absolute;
+		left: 1.35rem;
+		top: 2.5rem;
+		bottom: -1rem;
+		border-left: 2px dashed var(--brass);
+	}
+
+	/* Wide screens: one row, the seam running across. */
+	@media (min-width: 56rem) {
+		ol {
+			grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+			max-width: none;
+		}
+
+		li {
+			padding: 2.5rem 1rem 1rem;
+		}
+
+		li::before {
+			left: 1rem;
+		}
+
+		li:not(:last-child)::after {
+			top: 1.35rem;
+			bottom: auto;
+			left: 2.25rem;
+			right: -1rem;
+			border-left: 0;
+			border-top: 2px dashed var(--brass);
+		}
+	}
+</style>

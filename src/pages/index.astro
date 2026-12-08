@@ -1,0 +1,245 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Seam from '../components/Seam.astro';
+import { site } from '../site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((p) => p.data.featured);
+const more = projects.filter((p) => !p.data.featured);
+---
+
+<Base>
+	<section class="hero wrap" aria-labelledby="hero-title">
+		<h1 id="hero-title">I build software that fits into systems I didn't write.</h1>
+		<p class="intro">
+			I'm {site.name}, a full-stack developer in central Israel. I build web apps and AI agents in Python, TypeScript and
+			C#, and the DevOps that keeps them working: tests, CI, Docker and builds anyone can repeat.
+		</p>
+		<ul class="actions">
+			{site.cv && <li><a class="button primary" href={site.cv}>Download CV (PDF)</a></li>}
+			{site.email && <li><a class="button" href={`mailto:${site.email}`}>Email me</a></li>}
+			<li><a class={`button ${site.cv ? '' : 'primary'}`} href={site.linkedin}>LinkedIn</a></li>
+			<li><a class="button" href={site.github}>GitHub</a></li>
+		</ul>
+	</section>
+
+	<section id="work" class="work wrap" aria-labelledby="work-title">
+		<h2 id="work-title">Selected work</h2>
+		<ol class="projects" role="list">
+			{
+				featured.map((p) => (
+					<li class="project">
+						<div class="project-text">
+							<h3>
+								<a href={`/projects/${p.id}/`}>{p.data.title}</a>
+							</h3>
+							<p class="kind">{p.data.kind}</p>
+							<p>{p.data.summary}</p>
+							<p class="stack">
+								<span class="visually-hidden">Built with </span>
+								{p.data.stack.join(', ')}
+							</p>
+							<p class="more-link">
+								<a href={`/projects/${p.id}/`}>
+									How I built {p.data.title}
+								</a>
+								{p.data.repo && (
+									<>
+										{' '}
+										or <a class="nowrap" href={p.data.repo}>see the code</a>
+									</>
+								)}
+							</p>
+						</div>
+						<Seam where={p.data.seam.where} what={p.data.seam.what} />
+					</li>
+				))
+			}
+		</ol>
+
+		<h2 class="also-title">Also built</h2>
+		<ul class="also" role="list">
+			{
+				more.map((p) => (
+					<li>
+						<a href={`/projects/${p.id}/`}>{p.data.title}</a>
+						<span>{p.data.summary}</span>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section id="how-i-work" class="prose-section wrap" aria-labelledby="how-title">
+		<h2 id="how-title">How I work</h2>
+		<p>
+			I build with AI coding agents, mainly Claude Code. I write the plan and the constraints before any code. On larger
+			changes I ask two other models, Codex and Gemini, to attack the plan and the diff, and I check every point they raise
+			before accepting it. Nothing ships until it builds, its tests pass and I've seen it run. I can walk through any project
+			on this page and explain why it's built the way it is.
+		</p>
+		<p>
+			Most of my projects run inside something I don't control: a game's engine, a job board, another author's mod. So I
+			start by reading how that system already works and look for the supported way in, before writing code.
+		</p>
+	</section>
+
+	<section id="contact" class="prose-section contact wrap" aria-labelledby="contact-title">
+		<h2 id="contact-title">Contact</h2>
+		<p>
+			I'm looking for a full-stack, AI or DevOps role in central Israel, hybrid or on-site. The fastest way to reach me is{' '}
+			{site.email ? 'email or LinkedIn' : 'LinkedIn'}.
+		</p>
+		<ul class="actions">
+			{site.email && <li><a class="button primary" href={`mailto:${site.email}`}>{site.email}</a></li>}
+			<li><a class={`button ${site.email ? '' : 'primary'}`} href={site.linkedin}>Message me on LinkedIn</a></li>
+			{site.cv && <li><a class="button" href={site.cv}>Download CV (PDF)</a></li>}
+		</ul>
+	</section>
+</Base>
+
+<style>
+	.hero {
+		padding-block: clamp(3rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem);
+	}
+
+	.hero h1 {
+		font-size: var(--step-5);
+		font-weight: 800;
+		letter-spacing: -0.028em;
+		line-height: 1;
+		max-width: 16ch;
+		margin: 0 0 1.75rem;
+	}
+
+	.intro {
+		max-width: 60ch;
+		font-size: var(--step-1);
+		line-height: 1.5;
+		color: var(--muted);
+		margin: 0 0 2rem;
+	}
+
+	h2 {
+		font-size: var(--step-3);
+		font-weight: 750;
+		margin: 0 0 1.5rem;
+	}
+
+	.projects {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-top: 2px solid var(--ink);
+	}
+
+	.project {
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+		gap: 1.5rem 3rem;
+		align-items: start;
+		padding-block: 2.25rem;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.project h3 {
+		font-size: var(--step-2);
+		font-weight: 750;
+		margin: 0;
+	}
+
+	.project h3 a {
+		color: var(--ink);
+		text-decoration: none;
+	}
+
+	.project h3 a:hover {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+	}
+
+	.project-text p {
+		margin: 0.6rem 0 0;
+		max-width: var(--measure);
+	}
+
+	.project-text .kind {
+		margin-top: 0.25rem;
+		color: var(--muted);
+		font-size: 1rem;
+	}
+
+	.project-text .stack {
+		color: var(--muted);
+		font-size: 1rem;
+	}
+
+	.more-link {
+		font-weight: 600;
+	}
+
+	.also-title {
+		font-size: var(--step-2);
+		margin-top: 4rem;
+	}
+
+	.also {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-top: 1px solid var(--line);
+	}
+
+	.also li {
+		display: grid;
+		grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
+		gap: 0.25rem 2rem;
+		padding-block: 1rem;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.also a {
+		font-weight: 650;
+	}
+
+	.also span {
+		color: var(--muted);
+		max-width: var(--measure);
+	}
+
+	.prose-section {
+		margin-top: 6rem;
+	}
+
+	.prose-section p {
+		max-width: var(--measure);
+	}
+
+	.contact .actions {
+		margin-top: 1.5rem;
+	}
+
+	.nowrap {
+		white-space: nowrap;
+	}
+
+	.visually-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	@media (max-width: 48rem) {
+		.project {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.also li {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

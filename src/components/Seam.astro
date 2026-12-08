@@ -1,0 +1,46 @@
+---
+// Shows where a project plugs into a system someone else wrote: the identifier, and what happens there.
+interface Props {
+	where: string;
+	what: string;
+}
+const { where, what } = Astro.props;
+// Let long identifiers wrap after punctuation instead of in the middle of a word.
+const parts = where.split(/(?<=[./(])/);
+---
+
+<figure class="seam">
+	<figcaption>Where it plugs in</figcaption>
+	<code>{parts.map((part, i) => (i === 0 ? part : <><wbr />{part}</>))}</code>
+	<p>{what}</p>
+</figure>
+
+<style>
+	.seam {
+		margin: 0;
+		padding: 1rem 1.25rem 1.1rem;
+		background: var(--panel);
+		border-inline-start: 3px dashed var(--brass);
+		border-radius: 0 0.4rem 0.4rem 0;
+	}
+
+	figcaption {
+		color: var(--brass);
+		font-size: 0.95rem;
+		font-weight: 650;
+		margin-bottom: 0.4rem;
+	}
+
+	code {
+		display: block;
+		font-size: 0.92rem;
+		overflow-wrap: break-word;
+		color: var(--ink);
+	}
+
+	p {
+		margin: 0.6rem 0 0;
+		font-size: 1rem;
+		color: var(--muted);
+	}
+</style>
