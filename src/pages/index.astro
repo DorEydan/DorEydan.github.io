@@ -18,7 +18,7 @@ const more = projects.filter((p) => !p.data.featured);
 		</p>
 		<ul class="actions">
 			{site.cv && <li><a class="button primary" href={site.cv}>Download CV (PDF)</a></li>}
-			{site.email && <li><a class="button" href={`mailto:${site.email}`}>Email me</a></li>}
+			{site.email && <li><a class="button" href={`mailto:${site.email}`}>Send email</a></li>}
 			<li><a class={`button ${site.cv ? '' : 'primary'}`} href={site.linkedin}>LinkedIn</a></li>
 			<li><a class="button" href={site.github}>GitHub</a></li>
 		</ul>
@@ -89,10 +89,10 @@ const more = projects.filter((p) => !p.data.featured);
 		<h2 id="contact-title">Contact</h2>
 		<p>
 			I'm looking for a full-stack, AI or DevOps role in central Israel, hybrid or on-site. The fastest way to reach me is{' '}
-			{site.email ? 'email or LinkedIn' : 'LinkedIn'}.
+			{site.email ? <>email, at <a href={`mailto:${site.email}`}>{site.email}</a>, or LinkedIn</> : 'LinkedIn'}.
 		</p>
 		<ul class="actions">
-			{site.email && <li><a class="button primary" href={`mailto:${site.email}`}>{site.email}</a></li>}
+			{site.email && <li><a class="button primary" href={`mailto:${site.email}`}>Send email</a></li>}
 			<li><a class={`button ${site.email ? '' : 'primary'}`} href={site.linkedin}>Message me on LinkedIn</a></li>
 			{site.cv && <li><a class="button" href={site.cv}>Download CV (PDF)</a></li>}
 		</ul>

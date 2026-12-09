@@ -12,6 +12,7 @@ flow:
   - The game's action queue sends the command to every player
   - Each player's unmodified game runs the same command
   - The checksums still match, so nobody gets disconnected
+repo: https://github.com/DorEydan/SpireTrainer
 featured: true
 order: 2
 ---
@@ -34,4 +35,4 @@ Some features couldn't be made multiplayer-safe, like lowering potion slots or s
 
 ## Where it is now
 
-Built and played in multiplayer sessions with a friend who doesn't have the mod. The source is private for now.
+Built and played in multiplayer sessions with a friend who doesn't have the mod. The source is on GitHub.

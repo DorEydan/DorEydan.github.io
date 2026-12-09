@@ -24,7 +24,15 @@ const homeHref = (hash: string) => (isHome ? hash : `/${hash}`);
 		<link rel="canonical" href={canonical} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
-		<meta name="theme-color" content="#f1f4f1" />
+		<meta name="theme-color" content="#f1f4f1" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#13201a" media="(prefers-color-scheme: dark)" />
+		<script is:inline>
+			// Apply a theme the visitor picked before the page paints, so there is no flash of the wrong theme.
+			try {
+				const t = localStorage.getItem('theme');
+				if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+			} catch {}
+		</script>
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
@@ -47,6 +55,7 @@ const homeHref = (hash: string) => (isHome ? hash : `/${hash}`);
 						<li><a href={homeHref('#how-i-work')}>How I work</a></li>
 						<li><a href={homeHref('#contact')}>Contact</a></li>
 						<li><a href={site.github}>GitHub</a></li>
+						<li><button class="theme-toggle" type="button" hidden>Dark mode</button></li>
 					</ul>
 				</nav>
 			</div>
@@ -59,5 +68,31 @@ const homeHref = (hash: string) => (isHome ? hash : `/${hash}`);
 				<p>Built with Astro and deployed by GitHub Actions. <a href={site.repo}>Read the source</a>.</p>
 			</div>
 		</footer>
+		<script>
+			// The button switches between light and dark and remembers the choice. Without a choice, the browser's setting wins.
+			const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
+			const root = document.documentElement;
+			const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+			const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches);
+			const render = () => {
+				if (!button) return;
+				const dark = isDark();
+				button.textContent = dark ? 'Light mode' : 'Dark mode';
+				button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+			};
+			if (button) {
+				button.hidden = false;
+				button.addEventListener('click', () => {
+					const next = isDark() ? 'light' : 'dark';
+					root.dataset.theme = next;
+					try {
+						localStorage.setItem('theme', next);
+					} catch {}
+					render();
+				});
+			}
+			systemDark.addEventListener('change', render);
+			render();
+		</script>
 	</body>
 </html>

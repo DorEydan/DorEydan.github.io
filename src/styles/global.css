@@ -19,10 +19,39 @@
 	--step-3: 2.197rem;
 	--step-5: clamp(2.6rem, 1.6rem + 4.4vw, 4.6rem);
 
+	--on-felt: #fff;
+
 	--measure: 68ch;
 	--page: 72rem;
 	--gutter: clamp(1.25rem, 4vw, 3rem);
 	color-scheme: light;
+}
+
+/* Dark theme: follows the browser's setting, unless the visitor picked a theme with the button (data-theme). */
+:root[data-theme='dark'] {
+	--paper: #13201a;
+	--panel: #1c2d25;
+	--ink: #e2ebe5;
+	--muted: #a5b5ac;
+	--line: #34483e;
+	--felt: #74d0a2;
+	--brass: #e0ad4f;
+	--on-felt: #0d1813;
+	color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		--paper: #13201a;
+		--panel: #1c2d25;
+		--ink: #e2ebe5;
+		--muted: #a5b5ac;
+		--line: #34483e;
+		--felt: #74d0a2;
+		--brass: #e0ad4f;
+		--on-felt: #0d1813;
+		color-scheme: dark;
+	}
 }
 
 *,
@@ -141,6 +170,24 @@ p {
 	text-decoration: underline;
 }
 
+.site-nav ul {
+	align-items: baseline;
+}
+
+.theme-toggle {
+	font: inherit;
+	color: var(--ink);
+	background: none;
+	border: 1px solid var(--line);
+	border-radius: 0.4rem;
+	padding: 0.15rem 0.6rem;
+	cursor: pointer;
+}
+
+.theme-toggle:hover {
+	border-color: var(--ink);
+}
+
 /* Buttons */
 .actions {
 	display: flex;
@@ -170,7 +217,7 @@ p {
 .button.primary {
 	background: var(--felt);
 	border-color: var(--felt);
-	color: #fff;
+	color: var(--on-felt);
 }
 
 .button.primary:hover {

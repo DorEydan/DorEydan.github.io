@@ -4,7 +4,7 @@ My portfolio site: <https://doreydan.github.io>
 
 ## How it's built
 
-- **Astro** renders every page to static HTML. The pages ship no JavaScript.
+- **Astro** renders every page to static HTML. The only JavaScript is a small script for the dark mode button.
 - **Projects are content.** Each one is a Markdown file in `src/content/projects/` with a typed schema (`src/content.config.ts`). A missing or malformed field fails the build.
 - **Personal details** (links, CV, email) live in `src/site.ts`. A link set to `null` is left off the page.
 - **Plain CSS** with custom properties (`src/styles/global.css`) and one self-hosted variable font, Schibsted Grotesk.

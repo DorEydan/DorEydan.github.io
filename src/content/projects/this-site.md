@@ -12,9 +12,9 @@ order: 5
 
 ## How it's built
 
-- **Astro** renders every page to static HTML at build time. The pages ship no JavaScript.
+- **Astro** renders every page to static HTML at build time. The only JavaScript is a small script for the dark mode button.
 - **Content as data.** Each project is a Markdown file with a typed schema, so a missing field fails the build instead of shipping a broken card.
-- **Plain CSS** with custom properties and one self-hosted variable font.
+- **Plain CSS** with custom properties and one self-hosted variable font. A dark theme follows the browser's setting, and a button overrides it.
 - **GitHub Actions** type-checks and builds every push and pull request, and deploys `main` to GitHub Pages.
 
 ## Why so small
