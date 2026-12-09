@@ -29,27 +29,27 @@
 
 /* Dark theme: follows the browser's setting, unless the visitor picked a theme with the button (data-theme). */
 :root[data-theme='dark'] {
-	--paper: #13201a;
-	--panel: #1c2d25;
+	--paper: #121715;
+	--panel: #1a211e;
 	--ink: #e2ebe5;
 	--muted: #a5b5ac;
-	--line: #34483e;
+	--line: #2b3531;
 	--felt: #74d0a2;
 	--brass: #e0ad4f;
-	--on-felt: #0d1813;
+	--on-felt: #121715;
 	color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme='light']) {
-		--paper: #13201a;
-		--panel: #1c2d25;
+		--paper: #121715;
+		--panel: #1a211e;
 		--ink: #e2ebe5;
 		--muted: #a5b5ac;
-		--line: #34483e;
+		--line: #2b3531;
 		--felt: #74d0a2;
 		--brass: #e0ad4f;
-		--on-felt: #0d1813;
+		--on-felt: #121715;
 		color-scheme: dark;
 	}
 }
