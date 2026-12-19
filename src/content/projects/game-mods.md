@@ -12,7 +12,7 @@ flow:
   - In multiplayer, route every change through the game's own synced actions
   - Test with two computers in the same game and compare their state
 featured: true
-order: 2
+order: 3
 ---
 
 ## What I built

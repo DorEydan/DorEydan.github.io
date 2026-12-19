@@ -38,6 +38,8 @@ A job-search agent that any coding agent can run (Claude Code, Codex, Gemini CLI
 
 Making an agent that applies to jobs safe enough to trust. Every send goes through a human approval step. A tracker blocks duplicate applications. Sites that need a sign-in, a CAPTCHA or a new account are marked for the candidate to handle by hand instead of being automated.
 
+The application log is the part that must never be wrong, so it is built like a small database. Only one process writes at a time, behind a file lock that is freed if a run crashes. Saves are atomic, and a damaged or unreadable log stops the run instead of being rewritten. Right before sending, the agent claims the job in the log, so two runs can never send the same application.
+
 ## Where it is now
 
 Public on GitHub under the MIT license, with tests that run in GitHub Actions on every push.

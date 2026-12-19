@@ -13,7 +13,7 @@ flow:
   - The result is one save file plus the Lua scripts inside it
   - An install script copies it into Tabletop Simulator's save folder
 featured: true
-order: 3
+order: 4
 ---
 
 ## The problem
