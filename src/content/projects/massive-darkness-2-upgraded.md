@@ -37,4 +37,4 @@ Treating a game save as a build artifact. Each feature is a Python step that edi
 
 Published on the Steam Workshop in December 2026. In its first two weeks, 128 players added it to their game.
 
-Every feature was tested live in Tabletop Simulator. The game's art and rules belong to their publisher and the original mod belongs to its author, so this page shows my code and process rather than their assets.
+Every feature was tested live in Tabletop Simulator. The game's art and rules belong to their publisher and the original mod belongs to its author, so this page describes how I built my part and leaves their assets out.
